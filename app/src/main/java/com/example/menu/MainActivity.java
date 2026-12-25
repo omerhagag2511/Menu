@@ -34,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
         text2 = findViewById(R.id.number2);
         text3 = findViewById(R.id.result);
         int id = item.getItemId();
-        if (id == R.id.times) {
+        if (id == R.id.clear) {
             text3.setText("");
             text1.setText("");
             text2.setText("");
@@ -43,36 +43,38 @@ public class MainActivity extends AppCompatActivity {
         String num1,num2;
         int num3,num4;
         num1 = text1.getText().toString();
-        num2 = text1.getText().toString();
-        Pattern pattern = Pattern.compile("-?\\d{1,9}");
-        Matcher m1 = pattern.matcher(num1);
-        Matcher m2 = pattern.matcher(num2);
-        if (!m1.matches() || !m2.matches()) {
+        num2 = text2.getText().toString();
+        if (!isValid(num1) || !isValid(num2)) {
             text3.setText("Enter two valid numbers");
             return true;
         }
         num3 = parseInt(num1);
         num4 = parseInt(num2);
         if (id == R.id.plus) {
-            text3.setText(num3+num4);
+            text3.setText("" + (num3+num4));
             text1.setText("");
-            text1.setText("");
+            text2.setText("");
             return true;
         }
         if (id == R.id.minus) {
-            text3.setText(num3-num4);
+            text3.setText("" + (num3-num4));
             text1.setText("");
             text2.setText("");
             return true;
         }
         if (id == R.id.times) {
-            text3.setText(num3*num4);
+            text3.setText("" + (num3*num4));
             text1.setText("");
             text2.setText("");
             return true;
         }
 
-
         return false;
+    }
+
+    private boolean isValid(String s) {
+        Pattern pattern = Pattern.compile("-?\\d{1,9}");
+        Matcher m = pattern.matcher(s);
+        return m.matches();
     }
 }
