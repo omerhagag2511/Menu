@@ -30,9 +30,9 @@ public class MainActivity extends AppCompatActivity {
         return super.onCreateOptionsMenu(menu);
     }
     public boolean onOptionsItemSelected(MenuItem item) {
-        text1.findViewById(R.id.number1);
-        text2.findViewById(R.id.number2);
-        text3.findViewById(R.id.result);
+        text1 = findViewById(R.id.number1);
+        text2 = findViewById(R.id.number2);
+        text3 = findViewById(R.id.result);
         int id = item.getItemId();
         if (id == R.id.times) {
             text3.setText("");
